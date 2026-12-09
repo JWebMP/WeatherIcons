@@ -26,7 +26,7 @@ const GLYPH_PROBE = () => {
     const cs = getComputedStyle(el), before = getComputedStyle(el, '::before');
     const raw = before.content;
     const ch = raw && raw !== 'none' && raw !== 'normal' ? raw.replace(/^["']|["']$/g, '') : '';
-    const family = cs.fontFamily;
+    const family = before.fontFamily;
     const rect = el.getBoundingClientRect();
     const real = ch ? paint(ch, family) : { ink: 0, key: '' };
     const fallback = ch ? paint(ch, 'serif') : { ink: 0, key: '' };
