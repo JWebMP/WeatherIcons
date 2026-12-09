@@ -5,6 +5,12 @@ import com.jwebmp.core.base.interfaces.IIcon;
 
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.*;
 
+/**
+ * The icons of the <a href="https://erikflowers.github.io/weather-icons/">Weather Icons</a> font (npm {@code weathericons}
+ * 2.1.0). {@link #toString()} is the CSS class the stylesheet defines for the glyph; use it with
+ * {@link WeatherIcons#setIcon(WeatherIcon)}. Vendor mapping aliases of the package ({@code wi-owm-*}, {@code wi-wmo4680-*},
+ * {@code wi-yahoo-*}, {@code wi-wu-*}, {@code wi-forecast-io-*}, {@code wi-moon-N}) are not enumerated.
+ */
 public enum WeatherIcon implements ICssClassName {
     /**
      * Field day_sunny
@@ -1138,10 +1144,54 @@ public enum WeatherIcon implements ICssClassName {
      * Field wind_beaufort_12
      */
     wind_beaufort_12,
+    /**
+     * The plain wind arrow glyph (wi-wind), also the base glyph of the from_* and towards_* direction constants
+     */
+    wind,
     ;
 
+    /**
+     * Compass points of the weathericons wind arrows with the degree class the stylesheet defines for them. Version 2.1.0
+     * of the package only styles {@code wi-wind from-<n>-deg} and {@code wi-wind towards-<n>-deg}, so the compass
+     * constants render the degree of their bearing.
+     */
+    private static final java.util.Map<String, Integer> COMPASS_DEGREES = java.util.Map.ofEntries(
+            java.util.Map.entry("n", 0), java.util.Map.entry("nne", 23), java.util.Map.entry("ne", 45),
+            java.util.Map.entry("ene", 68), java.util.Map.entry("e", 90), java.util.Map.entry("ese", 113),
+            java.util.Map.entry("se", 135), java.util.Map.entry("sse", 158), java.util.Map.entry("s", 180),
+            java.util.Map.entry("ssw", 203), java.util.Map.entry("sw", 225), java.util.Map.entry("wsw", 248),
+            java.util.Map.entry("w", 270), java.util.Map.entry("wnw", 293), java.util.Map.entry("nw", 313),
+            java.util.Map.entry("nnw", 336));
+
+    /**
+     * Whether this constant is one of the wind direction arrows ({@code from_*} / {@code towards_*}). These only render
+     * through the {@code wi-wind} glyph with a direction modifier class.
+     *
+     * @return true for the {@code from_*} and {@code towards_*} constants
+     */
+    public boolean isWindDirection() {
+        return name().startsWith("from_") || name().startsWith("towards_");
+    }
+
+    /**
+     * The CSS class (or, for wind directions, the glyph class followed by its direction modifier) this constant renders.
+     * Regular constants are {@code wi-} followed by the dash separated name, for example {@code wi-day-sunny}; wind
+     * direction constants are {@code wi-wind from-45-deg} style pairs because the package has no standalone
+     * {@code wi-from-*} classes.
+     *
+     * @return the class attribute value for this icon
+     */
     @Override
     public String toString() {
+        if (isWindDirection()) {
+            int split = name().indexOf('_');
+            String way = name().substring(0, split);
+            String point = name().substring(split + 1);
+            String degrees = point.endsWith("_deg")
+                    ? point.substring(0, point.length() - "_deg".length())
+                    : String.valueOf(COMPASS_DEGREES.get(point));
+            return "wi-wind " + way + "-" + degrees + "-deg";
+        }
         return "wi-" + name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
 }

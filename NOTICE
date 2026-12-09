@@ -7,4 +7,4 @@ This plugin declares the following third-party libraries as npm dependencies. Th
 downloaded by the application build and are not redistributed in this artifact; each remains
 under its own licence.
 
-  weathericons - MIT - http://erikflowers.github.io/weather-icons/
+  weathericons - SIL OFL-1.1 (font), MIT (code, as published on npm), CC-BY-3.0 (documentation) - http://erikflowers.github.io/weather-icons/

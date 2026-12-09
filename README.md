@@ -8,14 +8,14 @@
 ![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular)
 
 <!-- Tech icons row -->
-![Weather Icons](https://img.shields.io/badge/Weather_Icons-2.2-blueviolet)
+![Weather Icons](https://img.shields.io/badge/Weather_Icons-2.1.0-blueviolet)
 ![JWebMP](https://img.shields.io/badge/JWebMP-2.0-0A7)
 
-222 weather themed icons for JWebMP applications — the only icon font dedicated to weather, maritime, and meteorological imagery. CSS web font rendering with `wi-` class prefix.
+Weather themed icons (284 type-safe constants over the 590 glyph classes of weathericons 2.1.0) for JWebMP applications — the only icon font dedicated to weather, maritime, and meteorological imagery. CSS web font rendering with `wi-` class prefix.
 
 Built on [Weather Icons](http://erikflowers.github.io/weather-icons/) · [Angular 21](https://angular.dev/) · [JWebMP Core](https://jwebmp.com/) · JPMS module `com.jwebmp.plugins.weathericons` · Java 25+
 
-**Version: 2.2** — Complete weather icon set with type-safe Java enum API.
+**weathericons: 2.1.0** — Complete weather icon set with type-safe Java enum API.
 
 ## Installation
 
@@ -37,7 +37,7 @@ implementation("com.jwebmp.plugins:weather-icons:2.0.0-SNAPSHOT")
 
 ## Features
 
-- **222 Weather Themed Icons** — The only icon font dedicated to weather
+- **Weather Themed Icons** — The only icon font dedicated to weather
 - **Day & Night Conditions** — Sunny, cloudy, rain, snow, thunderstorm for both day and night
 - **Moon Phases** — 28 moon phase icons plus 28 alternate variants
 - **Wind System** — Beaufort scale (0–12), compass directions (16), degree-based directions (16 × 2)
@@ -127,7 +127,7 @@ WeatherIcon.horizon, WeatherIcon.solar_eclipse, WeatherIcon.lunar_eclipse
 ```
 src/main/java/com/jwebmp/plugins/weathericons/
 ├── WeatherIcons.java                    # CRTP icon component (italic-based)
-├── WeatherIcon.java                     # Enum with 222 icon constants
+├── WeatherIcon.java                     # Enum with the icon constants
 ├── WeatherIconsPageConfigurator.java    # Auto-registration via ServiceLoader
 └── implementations/
     └── WeatherExclusionsModule.java
@@ -164,7 +164,7 @@ All icons render with the `wi-` CSS class prefix. Underscores become dashes:
 WeatherIcon.day_sunny.toString()     // → "wi-day-sunny"
 WeatherIcon.night_clear.toString()   // → "wi-night-clear"
 WeatherIcon.wind_beaufort_5.toString() // → "wi-wind-beaufort-5"
-WeatherIcon.towards_n.toString()     // → "wi-towards-n"
+WeatherIcon.towards_n.toString()     // → "wi-wind towards-0-deg" (wind arrows render the wi-wind glyph plus a direction modifier)
 ```
 
 ### Icon Count by Category
@@ -269,7 +269,7 @@ mvn clean test
 | File | Purpose |
 |------|---------|
 | `WeatherIcons.java` | CRTP icon component |
-| `WeatherIcon.java` | Enum with 222 weather icons |
+| `WeatherIcon.java` | Enum with the weather icons |
 | `WeatherIconsPageConfigurator.java` | Auto-configuration via ServiceLoader |
 | `module-info.java` | JPMS module descriptor |
 
@@ -297,8 +297,8 @@ mvn clean test
 
 | Aspect | Status |
 |--------|--------|
-| **Version** | 2.2 / 2.0.0-SNAPSHOT |
-| **Icons** | 222 complete |
+| **Version** | weathericons 2.1.0 / 2.0.3-SNAPSHOT |
+| **Icons** | 284 constants; vendor mapping aliases (wmo, owm, yahoo, wu, forecast-io) are not enumerated |
 | **Java** | 25 LTS (required) |
 | **Build** | Passing |
 | **License** | Apache 2.0 |

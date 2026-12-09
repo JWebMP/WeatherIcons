@@ -8,14 +8,15 @@ import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 
 /**
- * Page configurator for Weather Icons — registers weather-icons CSS via npm.
+ * Page configurator for Weather Icons: registers the {@code weathericons} npm package and its two stylesheets (glyphs and
+ * wind direction modifiers) with the Angular build; the page itself is left unchanged.
  */
 @PluginInformation(
         pluginName = "Weather Icons",
         pluginUniqueName = "weather-icons",
         pluginDescription =
-                "Weather Icons is the only icon font with 222 weather themed icons for meteorological applications.",
-        pluginVersion = "2.0.12",
+                "Weather Icons is an icon font of weather, maritime and meteorological glyphs, delivered as the weathericons npm package.",
+        pluginVersion = "2.1.0",
         pluginDependancyUniqueIDs = "",
         pluginCategories = "icons",
         pluginSubtitle = "Weather Icons is the only icon font and CSS with 222 weather themed icons",
@@ -35,11 +36,22 @@ import com.jwebmp.core.services.IPageConfigurator;
 @NgStyleSheet("node_modules/weathericons/css/weather-icons.min.css")
 @NgStyleSheet("node_modules/weathericons/css/weather-icons-wind.min.css")
 public class WeatherIconsPageConfigurator implements IPageConfigurator<WeatherIconsPageConfigurator> {
+    /**
+     * Leaves the page untouched; the dependency and stylesheets are contributed by the class annotations.
+     *
+     * @param page the page being configured
+     * @return the same page
+     */
     @Override
     public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
+    /**
+     * Always enabled.
+     *
+     * @return true
+     */
     @Override
     public boolean enabled() {
         return true;

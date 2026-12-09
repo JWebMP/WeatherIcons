@@ -18,7 +18,7 @@
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
     <name>Weather Icons</name>
-    <description>The JWebMP implementation for Weather Icons</description>
+    <description>JWebMP wrapper for the Weather Icons font (npm weathericons 2.1.0 by Erik Flowers): type-safe WeatherIcon constants, the WeatherIcons component and the npm dependency and stylesheets for Angular builds</description>
     <issueManagement>
         <system>Github</system>
         <url>https://github.com/JWebMP/WeatherIcons</url>
